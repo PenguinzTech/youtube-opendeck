@@ -1,0 +1,82 @@
+{
+    "Name": "YouTube Live Control",
+    "Description": "Control your YouTube live stream directly from your deck. Send chat messages, view live viewers, run ad breaks, manage bans and moderators.",
+    "Author": "penguin",
+    "Version": "0.1.0",
+    "Category": "YouTube",
+    "Icon": "icon",
+    "CategoryIcon": "icon",
+    "OS": [
+        { "Platform": "windows" },
+        { "Platform": "mac" },
+        { "Platform": "linux" }
+    ],
+    "CodePaths": {
+        "x86_64-pc-windows-msvc": "youtube-opendeck-x86_64-pc-windows-msvc.exe",
+        "x86_64-apple-darwin": "youtube-opendeck-x86_64-apple-darwin",
+        "aarch64-apple-darwin": "youtube-opendeck-aarch64-apple-darwin",
+        "x86_64-unknown-linux-gnu": "youtube-opendeck-x86_64-unknown-linux-gnu",
+        "aarch64-unknown-linux-gnu": "youtube-opendeck-aarch64-unknown-linux-gnu"
+    },
+    "CodePathWin": "youtube-opendeck-x86_64-pc-windows-msvc.exe",
+    "CodePathMac": "youtube-opendeck-x86_64-apple-darwin",
+    "CodePathLin": "youtube-opendeck-x86_64-unknown-linux-gnu",
+    "PropertyInspectorPath": "pi/simple.html",
+    "Actions": [
+        {
+            "UUID": "dev.penguin.youtube.chatmessage",
+            "Name": "Chat Message",
+            "Icon": "actions/chat_message",
+            "Tooltip": "Send a preset message to your YouTube live chat",
+            "PropertyInspectorPath": "pi/chat_message.html",
+            "Controllers": ["Keypad"],
+            "States": [{ "Image": "actions/chat_message" }]
+        },
+        {
+            "UUID": "dev.penguin.youtube.viewercount",
+            "Name": "Viewer Count",
+            "Icon": "actions/viewer_count",
+            "Tooltip": "Display current live viewer count",
+            "PropertyInspectorPath": "pi/simple.html",
+            "Controllers": ["Keypad"],
+            "SupportedInMultiActions": false,
+            "States": [{ "Image": "actions/viewer_count" }]
+        },
+        {
+            "UUID": "dev.penguin.youtube.adbreak",
+            "Name": "Ad Break",
+            "Icon": "actions/ad_break",
+            "Tooltip": "Insert an ad break in your live broadcast",
+            "PropertyInspectorPath": "pi/simple.html",
+            "Controllers": ["Keypad"],
+            "States": [{ "Image": "actions/ad_break" }]
+        },
+        {
+            "UUID": "dev.penguin.youtube.banuser",
+            "Name": "Ban User",
+            "Icon": "actions/ban_user",
+            "Tooltip": "Ban a user from your live chat",
+            "PropertyInspectorPath": "pi/ban_user.html",
+            "Controllers": ["Keypad"],
+            "States": [{ "Image": "actions/ban_user" }]
+        },
+        {
+            "UUID": "dev.penguin.youtube.unbanuser",
+            "Name": "Unban User",
+            "Icon": "actions/unban_user",
+            "Tooltip": "Remove a ban from a user in your live chat",
+            "PropertyInspectorPath": "pi/unban_user.html",
+            "Controllers": ["Keypad"],
+            "States": [{ "Image": "actions/unban_user" }]
+        },
+        {
+            "UUID": "dev.penguin.youtube.addmoderator",
+            "Name": "Add Moderator",
+            "Icon": "actions/add_moderator",
+            "Tooltip": "Add a moderator to your live chat",
+            "PropertyInspectorPath": "pi/add_moderator.html",
+            "Controllers": ["Keypad"],
+            "States": [{ "Image": "actions/add_moderator" }]
+        }
+    ]
+}
