@@ -24,7 +24,7 @@
     "PropertyInspectorPath": "pi/simple.html",
     "Actions": [
         {
-            "UUID": "dev.penguin.youtube.chatmessage",
+            "UUID": "io.pngz.youtube.chatmessage",
             "Name": "Chat Message",
             "Icon": "actions/chat_message",
             "Tooltip": "Send a preset message to your YouTube live chat",
@@ -33,7 +33,7 @@
             "States": [{ "Image": "actions/chat_message" }]
         },
         {
-            "UUID": "dev.penguin.youtube.viewercount",
+            "UUID": "io.pngz.youtube.viewercount",
             "Name": "Viewer Count",
             "Icon": "actions/viewer_count",
             "Tooltip": "Display current live viewer count",
@@ -43,7 +43,7 @@
             "States": [{ "Image": "actions/viewer_count" }]
         },
         {
-            "UUID": "dev.penguin.youtube.adbreak",
+            "UUID": "io.pngz.youtube.adbreak",
             "Name": "Ad Break",
             "Icon": "actions/ad_break",
             "Tooltip": "Insert an ad break in your live broadcast",
@@ -52,7 +52,7 @@
             "States": [{ "Image": "actions/ad_break" }]
         },
         {
-            "UUID": "dev.penguin.youtube.banuser",
+            "UUID": "io.pngz.youtube.banuser",
             "Name": "Ban User",
             "Icon": "actions/ban_user",
             "Tooltip": "Ban a user from your live chat",
@@ -61,7 +61,7 @@
             "States": [{ "Image": "actions/ban_user" }]
         },
         {
-            "UUID": "dev.penguin.youtube.unbanuser",
+            "UUID": "io.pngz.youtube.unbanuser",
             "Name": "Unban User",
             "Icon": "actions/unban_user",
             "Tooltip": "Remove a ban from a user in your live chat",
@@ -70,7 +70,7 @@
             "States": [{ "Image": "actions/unban_user" }]
         },
         {
-            "UUID": "dev.penguin.youtube.addmoderator",
+            "UUID": "io.pngz.youtube.addmoderator",
             "Name": "Add Moderator",
             "Icon": "actions/add_moderator",
             "Tooltip": "Add a moderator to your live chat",

@@ -1,6 +1,6 @@
 .PHONY: build install uninstall clean dev
 
-PLUGIN_DIR := $(HOME)/.config/opendeck/plugins/dev.penguin.youtube.sdPlugin
+PLUGIN_DIR := $(HOME)/.config/opendeck/plugins/io.pngz.youtube.sdPlugin
 
 build:
 	. $$HOME/.cargo/env && cargo build --release

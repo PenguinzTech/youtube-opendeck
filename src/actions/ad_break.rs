@@ -9,7 +9,7 @@ pub struct AdBreakAction;
 #[async_trait]
 impl Action for AdBreakAction {
     type Settings = EmptySettings;
-    const UUID: &'static str = "dev.penguin.youtube.adbreak";
+    const UUID: &'static str = "io.pngz.youtube.adbreak";
 
     async fn will_appear(&self, instance: &Instance, _settings: &Self::Settings) -> OpenActionResult<()> {
         crate::auth_handler::set_bold_title(instance, Some("Ad Break")).await?;

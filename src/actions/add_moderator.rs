@@ -9,7 +9,7 @@ pub struct AddModeratorAction;
 #[async_trait]
 impl Action for AddModeratorAction {
     type Settings = AddModeratorSettings;
-    const UUID: &'static str = "dev.penguin.youtube.addmoderator";
+    const UUID: &'static str = "io.pngz.youtube.addmoderator";
 
     async fn will_appear(&self, instance: &Instance, settings: &Self::Settings) -> OpenActionResult<()> {
         if let Some(l) = &settings.button_label { crate::auth_handler::set_bold_title(instance, Some(l.as_str())).await?; }
