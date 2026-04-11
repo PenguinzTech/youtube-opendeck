@@ -3,11 +3,13 @@ use crate::settings::{read_settings, save_settings, BUTTON_LABEL_MAX};
 use openaction::{Instance, OpenActionResult, send_arbitrary_json};
 use serde_json::json;
 
-/// Set button title with bold white styling.
+/// Set button title with bold white styling, with multiline support and title caching.
 pub async fn set_bold_title(instance: &Instance, title: Option<&str>) -> OpenActionResult<()> {
     match title.filter(|t| !t.is_empty()) {
         None => instance.set_title(None::<&str>, None).await,
         Some(t) => {
+            crate::settings::cache_title(&instance.instance_id, t).await;
+            let multiline = t.contains('\n');
             send_arbitrary_json(json!({
                 "event": "setTitle",
                 "context": instance.instance_id,
@@ -15,11 +17,11 @@ pub async fn set_bold_title(instance: &Instance, title: Option<&str>) -> OpenAct
                     "title": t,
                     "titleParameters": {
                         "fontFamily": "",
-                        "fontSize": 14,
+                        "fontSize": if multiline { 10 } else { 14 },
                         "fontStyle": "Bold",
                         "fontUnderline": false,
                         "showTitle": true,
-                        "titleAlignment": "bottom",
+                        "titleAlignment": if multiline { "middle" } else { "bottom" },
                         "titleColor": "#ffffff"
                     }
                 }
@@ -27,6 +29,32 @@ pub async fn set_bold_title(instance: &Instance, title: Option<&str>) -> OpenAct
             .await
         }
     }
+}
+
+/// Restore button title from settings label or cache.
+pub async fn restore_title(instance: &Instance, label_from_settings: Option<&str>) -> OpenActionResult<()> {
+    if let Some(l) = label_from_settings.filter(|t| !t.is_empty()) {
+        return set_bold_title(instance, Some(l)).await;
+    }
+    if let Some(cached) = crate::settings::get_cached_title(&instance.instance_id).await {
+        if !cached.is_empty() {
+            return set_bold_title(instance, Some(&cached)).await;
+        }
+    }
+    Ok(())
+}
+
+/// Set button image from a base64 data URI string.
+pub async fn set_button_image(instance: &Instance, image_data: Option<&str>) -> OpenActionResult<()> {
+    send_arbitrary_json(json!({
+        "event": "setImage",
+        "context": instance.instance_id,
+        "payload": {
+            "image": image_data.unwrap_or(""),
+            "target": 0
+        }
+    }))
+    .await
 }
 
 pub async fn handle_auth_message(
@@ -78,12 +106,24 @@ pub async fn handle_auth_message(
         }
         "set_title" => {
             let raw = payload.get("title").and_then(|t| t.as_str()).unwrap_or("");
-            let title: String = raw.chars().take(BUTTON_LABEL_MAX).collect();
+            let title: String = raw.lines().take(2)
+                .map(|line| line.chars().take(BUTTON_LABEL_MAX).collect::<String>())
+                .collect::<Vec<_>>()
+                .join("\n");
             set_bold_title(instance, if title.is_empty() { None } else { Some(&title) }).await?;
             instance.send_to_property_inspector(json!({
                 "event": "title_set",
                 "title": title
             })).await?;
+        }
+        "set_image" => {
+            let data = payload.get("image_data").and_then(|v| v.as_str()).unwrap_or("").to_string();
+            let instance_id = instance.instance_id.clone();
+            tokio::spawn(async move {
+                if let Some(inst) = openaction::get_instance(instance_id).await {
+                    let _ = set_button_image(&inst, if data.is_empty() { None } else { Some(&data) }).await;
+                }
+            });
         }
         _ => {}
     }

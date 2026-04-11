@@ -24,6 +24,15 @@
     "PropertyInspectorPath": "pi/simple.html",
     "Actions": [
         {
+            "UUID": "io.pngz.youtube.setup",
+            "Name": "Setup",
+            "Icon": "icon",
+            "Tooltip": "Force a YouTube OAuth token refresh to verify authentication",
+            "PropertyInspectorPath": "pi/simple.html",
+            "Controllers": ["Keypad"],
+            "States": [{ "Image": "icon" }]
+        },
+        {
             "UUID": "io.pngz.youtube.chatmessage",
             "Name": "Chat Message",
             "Icon": "actions/chat_message",

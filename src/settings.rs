@@ -4,6 +4,17 @@ use tokio::sync::RwLock;
 
 pub const BUTTON_LABEL_MAX: usize = 10;
 
+pub static TITLE_CACHE: LazyLock<RwLock<std::collections::HashMap<String, String>>> =
+    LazyLock::new(|| RwLock::new(std::collections::HashMap::new()));
+
+pub async fn cache_title(instance_id: &str, title: &str) {
+    TITLE_CACHE.write().await.insert(instance_id.to_string(), title.to_string());
+}
+
+pub async fn get_cached_title(instance_id: &str) -> Option<String> {
+    TITLE_CACHE.read().await.get(instance_id).cloned()
+}
+
 /// Global plugin settings persisted in OpenDeck
 #[derive(Serialize, Deserialize, Clone, Debug, Default)]
 pub struct GlobalSettings {
@@ -49,6 +60,8 @@ pub struct ChatMessageSettings {
     pub message: String,
     #[serde(default)]
     pub button_label: Option<String>,
+    #[serde(default)]
+    pub button_image: Option<String>,
 }
 
 /// Settings for Ban User action
@@ -59,6 +72,8 @@ pub struct BanUserSettings {
     pub ban_duration_seconds: Option<u64>,
     #[serde(default)]
     pub button_label: Option<String>,
+    #[serde(default)]
+    pub button_image: Option<String>,
 }
 
 /// Settings for Unban User action
@@ -67,6 +82,8 @@ pub struct UnbanUserSettings {
     pub target_channel_id: String,
     #[serde(default)]
     pub button_label: Option<String>,
+    #[serde(default)]
+    pub button_image: Option<String>,
 }
 
 /// Settings for Add Moderator action
@@ -75,6 +92,8 @@ pub struct AddModeratorSettings {
     pub target_channel_id: String,
     #[serde(default)]
     pub button_label: Option<String>,
+    #[serde(default)]
+    pub button_image: Option<String>,
 }
 
 /// Settings for actions with no configuration (viewer_count, ad_break)
@@ -82,4 +101,6 @@ pub struct AddModeratorSettings {
 pub struct EmptySettings {
     #[serde(default)]
     pub button_label: Option<String>,
+    #[serde(default)]
+    pub button_image: Option<String>,
 }

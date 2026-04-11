@@ -23,7 +23,10 @@ impl Action for ViewerCountAction {
     type Settings = EmptySettings;
     const UUID: &'static str = "io.pngz.youtube.viewercount";
 
-    async fn will_appear(&self, instance: &Instance, _settings: &Self::Settings) -> OpenActionResult<()> {
+    async fn will_appear(&self, instance: &Instance, settings: &Self::Settings) -> OpenActionResult<()> {
+        if let Some(img) = settings.button_image.as_deref().filter(|s| !s.is_empty()) {
+            crate::auth_handler::set_button_image(instance, Some(img)).await?;
+        }
         match get_valid_token().await {
             Some((token, _)) => {
                 match youtube_api::get_active_broadcast(&token).await {
